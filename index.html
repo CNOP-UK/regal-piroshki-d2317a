@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopfront Digital — Websites for Local Businesses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F7F3EE;
+      --ink: #1A1612;
+      --warm: #C8A97E;
+      --deep: #2D2420;
+      --mid: #7A6E65;
+      --rule: #D8CFC4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 5vw;
+      background: rgba(247,243,238,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .logo span { color: var(--warm); }
+    nav a.cta-nav {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    nav a.cta-nav:hover { color: var(--warm); border-color: var(--warm); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8vw 5vw 8vw 8vw;
+      position: relative;
+    }
+    .hero-left::after {
+      content: '';
+      position: absolute; right: 0; top: 15%; bottom: 15%;
+      width: 1px; background: var(--rule);
+    }
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      line-height: 1.05;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--warm);
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--mid);
+      max-width: 420px;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.6s forwards;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--cream);
+      padding: 1rem 2.2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.8s forwards;
+    }
+    .btn-primary:hover { background: var(--warm); color: var(--ink); }
+
+    .hero-right {
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: 8vw 8vw 8vw 5vw;
+      gap: 2.5rem;
+      opacity: 0;
+      animation: fadeIn 1s 0.9s forwards;
+    }
+    .stat-block {}
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-top: 0.3rem;
+    }
+    .divider-h { width: 60px; height: 1px; background: var(--rule); }
+
+    /* ── PROCESS ── */
+    .section {
+      padding: 8rem 8vw;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      max-width: 600px;
+      margin-bottom: 5rem;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--rule);
+    }
+    .step {
+      padding: 3rem 3rem 3rem 0;
+      border-right: 1px solid var(--rule);
+      position: relative;
+    }
+    .step:last-child { border-right: none; padding-right: 0; padding-left: 3rem; }
+    .step:nth-child(2) { padding-left: 3rem; }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--rule);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .step h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .step p { font-size: 0.9rem; line-height: 1.7; color: var(--mid); }
+
+    /* ── SERVICES ── */
+    .services-bg {
+      background: var(--deep);
+      color: var(--cream);
+    }
+    .services-bg .section-title { color: var(--cream); }
+    .services-bg .section-label { color: var(--warm); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: #3D3530;
+    }
+    .card {
+      background: var(--deep);
+      padding: 3rem 2.5rem;
+      transition: background 0.3s;
+    }
+    .card:hover { background: #3A2E28; }
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+    }
+    .card p { font-size: 0.88rem; line-height: 1.7; color: #9A8F87; }
+    .card-price {
+      display: inline-block;
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--warm);
+      border-bottom: 1px solid var(--warm);
+      padding-bottom: 2px;
+    }
+
+    /* ── WAITLIST ── */
+    .waitlist {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 8rem 8vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6vw;
+      align-items: center;
+    }
+    .waitlist h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+    .waitlist h2 em { font-style: italic; color: var(--warm); }
+    .waitlist p { font-size: 0.95rem; line-height: 1.75; color: #9A8F87; }
+
+    .form-wrap { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-row label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #7A6E65;
+    }
+    .form-row input {
+      background: #2D2420;
+      border: 1px solid #3D3530;
+      color: var(--cream);
+      padding: 0.9rem 1.1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+    .form-row input:focus { border-color: var(--warm); }
+    .form-row input::placeholder { color: #4A4440; }
+    .btn-waitlist {
+      background: var(--warm);
+      color: var(--ink);
+      border: none;
+      padding: 1rem 2.2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s;
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+    .btn-waitlist:hover { background: #D4B98E; }
+    .success-msg {
+      display: none;
+      background: #2D2420;
+      border: 1px solid var(--warm);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .success-msg p { color: var(--warm); font-size: 0.9rem; letter-spacing: 0.05em; }
+    .success-msg .big { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--cream); margin-bottom: 0.5rem; }
+    .privacy-note { font-size: 0.72rem; color: #4A4440; margin-top: 0.5rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 2rem 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer .logo { font-size: 1rem; }
+    footer p { font-size: 0.78rem; color: var(--mid); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left::after { display: none; }
+      .hero-left { padding: 6rem 6vw 3rem; }
+      .hero-right { flex-direction: row; flex-wrap: wrap; padding: 3rem 6vw 5rem; gap: 2rem; }
+      .steps { grid-template-columns: 1fr; }
+      .step, .step:last-child, .step:nth-child(2) { padding: 2.5rem 0; border-right: none; border-bottom: 1px solid var(--rule); }
+      .cards { grid-template-columns: 1fr; }
+      .waitlist { grid-template-columns: 1fr; gap: 3rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">Shopfront<span>.</span>Digital</a>
+  <a class="cta-nav" href="#waitlist">Join the Waitlist</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="eyebrow">Web Design for Local Business</p>
+    <h1>Your shop deserves a<br><em>proper</em> presence online.</h1>
+    <p class="hero-desc">I build clean, professional websites for independent shops, cafés, and local businesses — so your community can find you, trust you, and come through the door.</p>
+    <a class="btn-primary" href="#waitlist">Join the Waitlist</a>
+  </div>
+  <div class="hero-right">
+    <div class="stat-block">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Built for local businesses</div>
+    </div>
+    <div class="divider-h"></div>
+    <div class="stat-block">
+      <div class="stat-num">2 wk</div>
+      <div class="stat-label">Average turnaround</div>
+    </div>
+    <div class="divider-h"></div>
+    <div class="stat-block">
+      <div class="stat-num">0 jargon</div>
+      <div class="stat-label">Plain, honest communication</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section">
+  <p class="section-label">How it works</p>
+  <h2 class="section-title">Simple process. No confusion. Just results.</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>We Talk</h3>
+      <p>A short call to understand your business, your customers, and what you actually need from a website. No pushy upsells.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>I Build</h3>
+      <p>I design and develop your site — clean, fast, and mobile-friendly — and keep you updated throughout without burying you in tech talk.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>You Launch</h3>
+      <p>Your new site goes live. I handle the setup, walk you through everything, and stick around for any questions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-bg">
+  <div class="section" style="padding-top: 6rem; padding-bottom: 2rem;">
+    <p class="section-label">What I offer</p>
+    <h2 class="section-title">Everything a local shop needs online.</h2>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <span class="card-icon">🏪</span>
+      <h3>Starter Site</h3>
+      <p>A polished one-page website covering who you are, what you do, where you are, and how to get in touch. Perfect for getting found.</p>
+      <span class="card-price">Great for new businesses</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">📋</span>
+      <h3>Full Website</h3>
+      <p>Multi-page site with your services or menu, gallery, customer reviews, and a contact form. Everything a customer needs to choose you.</p>
+      <span class="card-price">Most popular</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🛒</span>
+      <h3>Online Shop</h3>
+      <p>Sell your products online with a simple, secure checkout. Inventory management, delivery options, and a professional storefront included.</p>
+      <span class="card-price">Take orders 24/7</span>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="waitlist" id="waitlist">
+  <div>
+    <p class="section-label" style="color: var(--warm);">Limited availability</p>
+    <h2>Ready to get your shop <em>online?</em></h2>
+    <p>I take on a small number of projects each month to keep quality high. Join the waitlist and I'll be in touch to discuss your project — no commitment required.</p>
+  </div>
+  <div>
+    <div class="form-wrap" id="waitlistForm">
+      <div class="form-row">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="Jane Smith" autocomplete="off" />
+      </div>
+      <div class="form-row">
+        <label for="business">Business Name</label>
+        <input type="text" id="business" placeholder="The Corner Bakery" autocomplete="off" />
+      </div>
+      <div class="form-row">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="jane@example.com" autocomplete="off" />
+      </div>
+      <button class="btn-waitlist" onclick="submitForm()">Reserve My Spot</button>
+      <p class="privacy-note">No spam. I'll only reach out about your project.</p>
+    </div>
+    <div class="success-msg" id="successMsg">
+      <p class="big">You're on the list ✦</p>
+      <p id="successName">I'll be in touch soon to talk about your project.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="logo" href="#">Shopfront<span>.</span>Digital</a>
+  <p>© 2026 · Websites for local businesses</p>
+</footer>
+
+<script>
+  function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const business = document.getElementById('business').value.trim();
+    const email = document.getElementById('email').value.trim();
+
+    if (!name || !email) {
+      alert('Please enter at least your name and email.');
+      return;
+    }
+    if (!email.includes('@')) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+
+    // Store entries in memory for this session
+    const entry = { name, business, email, time: new Date().toISOString() };
+    const existing = JSON.parse(sessionStorage.getItem('waitlist') || '[]');
+    existing.push(entry);
+    sessionStorage.setItem('waitlist', JSON.stringify(existing));
+
+    document.getElementById('waitlistForm').style.display = 'none';
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'block';
+    document.getElementById('successName').textContent =
+      `Thanks${name ? ', ' + name : ''}! I'll be in touch soon about ${business || 'your project'}.`;
+  }
+</script>
+</body>
+</html>
