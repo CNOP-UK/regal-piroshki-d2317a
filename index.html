@@ -196,6 +196,357 @@
     }
     .step p { font-size: 0.9rem; line-height: 1.7; color: var(--mid); }
 
+    /* ── WHAT WE DO ── */
+    .what-we-do-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .wwd-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .wwd-text p {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--mid);
+      margin-bottom: 1.5rem;
+    }
+    .wwd-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .wwd-list li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .wwd-list .wwd-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      background: var(--ink);
+      color: var(--warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+    }
+    .wwd-list h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    .wwd-list p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--mid);
+    }
+
+    /* ── PORTFOLIO ── */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+    .portfolio-item {
+      position: relative;
+    }
+    .browser-frame {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(26,22,18,0.10), 0 1px 4px rgba(26,22,18,0.06);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .browser-frame:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(26,22,18,0.14), 0 2px 8px rgba(26,22,18,0.08);
+    }
+    .browser-bar {
+      background: #F0EBE5;
+      padding: 0.6rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .browser-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rule);
+    }
+    .browser-dot:nth-child(1) { background: #E8836F; }
+    .browser-dot:nth-child(2) { background: #E8C96F; }
+    .browser-dot:nth-child(3) { background: #6FCE8E; }
+    .browser-url {
+      flex: 1;
+      background: #fff;
+      border-radius: 3px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.62rem;
+      color: var(--mid);
+      margin-left: 0.5rem;
+      font-family: 'DM Sans', monospace;
+    }
+    .browser-content {
+      height: 260px;
+      overflow: hidden;
+      position: relative;
+    }
+    /* Fake site: Bakery */
+    .site-bakery {
+      background: linear-gradient(180deg, #FDF6EE 0%, #FAF0E4 100%);
+      padding: 1.5rem;
+      height: 100%;
+    }
+    .site-bakery .site-hero-img {
+      width: 100%;
+      height: 90px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #D4A76A 0%, #C4915A 40%, #B8845E 100%);
+      margin-bottom: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .site-bakery .site-hero-img::after {
+      content: '🥐';
+      position: absolute;
+      font-size: 2.2rem;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .site-bakery .site-hero-img::before {
+      content: 'The Corner Bakery';
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #FDF6EE;
+    }
+    .site-bakery .site-nav {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .site-bakery .site-nav span {
+      font-size: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #A0876D;
+      padding-bottom: 2px;
+    }
+    .site-bakery .site-nav span:first-child { border-bottom: 1px solid #C4915A; color: #6B5540; }
+    .site-bakery .site-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .site-bakery .site-card {
+      background: #fff;
+      border-radius: 4px;
+      padding: 0.5rem;
+      text-align: center;
+    }
+    .site-bakery .site-card .card-swatch {
+      height: 36px;
+      border-radius: 3px;
+      margin-bottom: 0.3rem;
+    }
+    .site-bakery .site-card:nth-child(1) .card-swatch { background: linear-gradient(135deg, #E8D5B8, #D4B896); }
+    .site-bakery .site-card:nth-child(2) .card-swatch { background: linear-gradient(135deg, #C69C6D, #B5864F); }
+    .site-bakery .site-card:nth-child(3) .card-swatch { background: linear-gradient(135deg, #F5E6D0, #E8D4BA); }
+    .site-bakery .site-card span {
+      font-size: 0.48rem;
+      color: #6B5540;
+      font-weight: 500;
+    }
+
+    /* Fake site: Barber */
+    .site-barber {
+      background: #1A1A1A;
+      padding: 1.5rem;
+      height: 100%;
+    }
+    .site-barber .site-logo {
+      text-align: center;
+      margin-bottom: 0.8rem;
+    }
+    .site-barber .site-logo span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #E8C96F;
+      letter-spacing: 0.05em;
+    }
+    .site-barber .site-logo small {
+      display: block;
+      font-size: 0.42rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #777;
+      margin-top: 0.15rem;
+    }
+    .site-barber .site-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #444, transparent);
+      margin: 0.8rem 0;
+    }
+    .site-barber .site-services {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .site-barber .site-svc {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid #2A2A2A;
+    }
+    .site-barber .site-svc span {
+      font-size: 0.55rem;
+      color: #CCC;
+    }
+    .site-barber .site-svc em {
+      font-size: 0.55rem;
+      font-style: normal;
+      color: #E8C96F;
+    }
+    .site-barber .site-btn {
+      display: block;
+      margin-top: 0.8rem;
+      background: #E8C96F;
+      color: #1A1A1A;
+      text-align: center;
+      padding: 0.4rem;
+      font-size: 0.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      border-radius: 2px;
+    }
+
+    /* Fake site: Flower shop */
+    .site-flowers {
+      background: linear-gradient(180deg, #F9F4F0 0%, #FFF8F4 100%);
+      padding: 1.5rem;
+      height: 100%;
+    }
+    .site-flowers .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .site-flowers .site-header span {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #5C4A3D;
+    }
+    .site-flowers .site-header small {
+      font-size: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #C4915A;
+    }
+    .site-flowers .site-hero-block {
+      background: linear-gradient(135deg, #E8A0B4 0%, #D4829A 50%, #C4738A 100%);
+      border-radius: 6px;
+      padding: 1.2rem;
+      margin-bottom: 0.8rem;
+      position: relative;
+    }
+    .site-flowers .site-hero-block span {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      display: block;
+      line-height: 1.2;
+    }
+    .site-flowers .site-hero-block small {
+      font-size: 0.45rem;
+      color: rgba(255,255,255,0.8);
+      display: block;
+      margin-top: 0.3rem;
+    }
+    .site-flowers .site-hero-block::after {
+      content: '🌸';
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.8rem;
+    }
+    .site-flowers .site-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .site-flowers .site-cat {
+      background: #fff;
+      border-radius: 4px;
+      padding: 0.55rem;
+      text-align: center;
+      border: 1px solid #F0E8E0;
+    }
+    .site-flowers .site-cat .cat-swatch {
+      height: 32px;
+      border-radius: 3px;
+      margin-bottom: 0.25rem;
+    }
+    .site-flowers .site-cat:nth-child(1) .cat-swatch { background: linear-gradient(135deg, #E8A0B4, #F0C0D0); }
+    .site-flowers .site-cat:nth-child(2) .cat-swatch { background: linear-gradient(135deg, #A0C8A0, #B8D8B0); }
+    .site-flowers .site-cat:nth-child(3) .cat-swatch { background: linear-gradient(135deg, #F0D080, #F5E0A0); }
+    .site-flowers .site-cat:nth-child(4) .cat-swatch { background: linear-gradient(135deg, #B0A0D0, #C8B8E0); }
+    .site-flowers .site-cat span {
+      font-size: 0.45rem;
+      color: #5C4A3D;
+      font-weight: 500;
+    }
+
+    .portfolio-info {
+      margin-top: 1.2rem;
+    }
+    .portfolio-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .portfolio-info .portfolio-type {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 0.35rem;
+    }
+    .portfolio-info p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: var(--mid);
+    }
+
+    @media (max-width: 860px) {
+      .what-we-do-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .portfolio-grid { grid-template-columns: 1fr; max-width: 400px; }
+    }
+
     /* ── SERVICES ── */
     .services-bg {
       background: var(--deep);
@@ -339,6 +690,8 @@
       .cards { grid-template-columns: 1fr; }
       .waitlist { grid-template-columns: 1fr; gap: 3rem; }
       footer { flex-direction: column; gap: 1rem; text-align: center; }
+      nav { flex-wrap: wrap; gap: 0.75rem; }
+      nav div { gap: 1rem !important; }
     }
   </style>
 </head>
@@ -347,7 +700,11 @@
 <!-- NAV -->
 <nav>
   <a class="logo" href="#">Shopfront<span>.</span>Digital</a>
-  <a class="cta-nav" href="#waitlist">Join the Waitlist</a>
+  <div style="display:flex;gap:2rem;align-items:center;">
+    <a class="cta-nav" href="#what-we-do">What We Do</a>
+    <a class="cta-nav" href="#portfolio">Our Work</a>
+    <a class="cta-nav" href="#waitlist">Join the Waitlist</a>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -399,6 +756,182 @@
   </div>
 </section>
 
+<!-- WHAT WE DO -->
+<section class="section" id="what-we-do" style="border-top: 1px solid var(--rule);">
+  <p class="section-label">What We Do</p>
+  <h2 class="section-title">We make local businesses look as good online as they are in person.</h2>
+  <div class="what-we-do-grid">
+    <div class="wwd-text">
+      <h3>Websites that work as hard as you do</h3>
+      <p>Most local businesses don't need a fancy app or a complicated e-commerce platform. They need a website that clearly says who they are, what they offer, and how to get in touch — and looks great doing it. That's exactly what we build.</p>
+      <p>Every site we create is custom-designed to fit your brand. No cookie-cutter templates, no filler content, no pages you don't need. Just a clean, fast website that helps your customers find you and trust you before they ever walk through the door.</p>
+    </div>
+    <ul class="wwd-list">
+      <li>
+        <div class="wwd-icon">D</div>
+        <div>
+          <h4>Custom Design</h4>
+          <p>Every site is designed from scratch to match your brand personality, colours, and vibe. No templates — your business is unique and your website should be too.</p>
+        </div>
+      </li>
+      <li>
+        <div class="wwd-icon">M</div>
+        <div>
+          <h4>Mobile-First Build</h4>
+          <p>Over 60% of your customers will find you on their phone. We build mobile-first so your site looks perfect on every screen size.</p>
+        </div>
+      </li>
+      <li>
+        <div class="wwd-icon">S</div>
+        <div>
+          <h4>SEO &amp; Google Maps</h4>
+          <p>We set up your site so Google can find you. Local SEO, Google Business integration, and fast loading speeds to help you rank higher in local searches.</p>
+        </div>
+      </li>
+      <li>
+        <div class="wwd-icon">C</div>
+        <div>
+          <h4>Content &amp; Copywriting</h4>
+          <p>Not sure what to write? We'll help craft the words that tell your story and convince visitors to become customers.</p>
+        </div>
+      </li>
+      <li>
+        <div class="wwd-icon">H</div>
+        <div>
+          <h4>Hosting &amp; Maintenance</h4>
+          <p>We handle the technical side — hosting, updates, security, and support — so you can focus on running your business.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- PORTFOLIO / EXAMPLES -->
+<section class="section" id="portfolio" style="background: #F2EDE7; border-top: 1px solid var(--rule);">
+  <p class="section-label">Our Work</p>
+  <h2 class="section-title">Websites we've built for businesses like yours.</h2>
+  <div class="portfolio-grid">
+
+    <!-- Example 1: Bakery -->
+    <div class="portfolio-item">
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-url">thecornerbakery.co.uk</span>
+        </div>
+        <div class="browser-content site-bakery">
+          <div class="site-nav">
+            <span>Menu</span>
+            <span>About</span>
+            <span>Visit Us</span>
+            <span>Order</span>
+          </div>
+          <div class="site-hero-img"></div>
+          <div class="site-cards">
+            <div class="site-card">
+              <div class="card-swatch"></div>
+              <span>Sourdough</span>
+            </div>
+            <div class="site-card">
+              <div class="card-swatch"></div>
+              <span>Pastries</span>
+            </div>
+            <div class="site-card">
+              <div class="card-swatch"></div>
+              <span>Cakes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <p class="portfolio-type">Starter Site</p>
+        <h3>The Corner Bakery</h3>
+        <p>A warm, inviting one-page site showcasing their menu, location, and daily specials. Online orders increased by 40%.</p>
+      </div>
+    </div>
+
+    <!-- Example 2: Barber -->
+    <div class="portfolio-item">
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-url">kingscut-barbers.com</span>
+        </div>
+        <div class="browser-content site-barber">
+          <div class="site-logo">
+            <span>King's Cut</span>
+            <small>Traditional Barbers — Est. 2018</small>
+          </div>
+          <div class="site-rule"></div>
+          <div class="site-services">
+            <div class="site-svc"><span>Classic Cut</span><em>$25</em></div>
+            <div class="site-svc"><span>Beard Trim</span><em>$15</em></div>
+            <div class="site-svc"><span>Hot Towel Shave</span><em>$30</em></div>
+            <div class="site-svc"><span>Cut &amp; Beard</span><em>$35</em></div>
+            <div class="site-svc"><span>Kids Cut</span><em>$18</em></div>
+          </div>
+          <div class="site-btn">Book Appointment</div>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <p class="portfolio-type">Full Website</p>
+        <h3>King's Cut Barbers</h3>
+        <p>A sleek, dark-themed site with online booking and a services menu. Walk-in waits dropped after customers started booking online.</p>
+      </div>
+    </div>
+
+    <!-- Example 3: Flower Shop -->
+    <div class="portfolio-item">
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-dot"></span>
+          <span class="browser-url">bloomandwild-florist.com</span>
+        </div>
+        <div class="browser-content site-flowers">
+          <div class="site-header">
+            <span>Bloom &amp; Wild</span>
+            <small>Shop Now</small>
+          </div>
+          <div class="site-hero-block">
+            <span>Fresh flowers,<br>delivered daily.</span>
+            <small>Free local delivery on orders over $40</small>
+          </div>
+          <div class="site-row">
+            <div class="site-cat">
+              <div class="cat-swatch"></div>
+              <span>Bouquets</span>
+            </div>
+            <div class="site-cat">
+              <div class="cat-swatch"></div>
+              <span>Plants</span>
+            </div>
+            <div class="site-cat">
+              <div class="cat-swatch"></div>
+              <span>Weddings</span>
+            </div>
+            <div class="site-cat">
+              <div class="cat-swatch"></div>
+              <span>Sympathy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <p class="portfolio-type">Online Shop</p>
+        <h3>Bloom &amp; Wild Florist</h3>
+        <p>A soft, elegant online shop with product categories and local delivery. Weekend orders doubled in the first month.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- SERVICES -->
 <section class="services-bg">
   <div class="section" style="padding-top: 6rem; padding-bottom: 2rem;">
@@ -435,22 +968,24 @@
     <p>I take on a small number of projects each month to keep quality high. Join the waitlist and I'll be in touch to discuss your project — no commitment required.</p>
   </div>
   <div>
-    <div class="form-wrap" id="waitlistForm">
+    <form name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form-wrap" id="waitlistForm">
+      <input type="hidden" name="form-name" value="waitlist" />
+      <p style="display:none"><label>Don't fill this: <input name="bot-field" /></label></p>
       <div class="form-row">
         <label for="name">Your Name</label>
-        <input type="text" id="name" placeholder="Jane Smith" autocomplete="off" />
+        <input type="text" id="name" name="name" placeholder="Jane Smith" autocomplete="off" required />
       </div>
       <div class="form-row">
         <label for="business">Business Name</label>
-        <input type="text" id="business" placeholder="The Corner Bakery" autocomplete="off" />
+        <input type="text" id="business" name="business" placeholder="The Corner Bakery" autocomplete="off" />
       </div>
       <div class="form-row">
         <label for="email">Email Address</label>
-        <input type="email" id="email" placeholder="jane@example.com" autocomplete="off" />
+        <input type="email" id="email" name="email" placeholder="jane@example.com" autocomplete="off" required />
       </div>
-      <button class="btn-waitlist" onclick="submitForm()">Reserve My Spot</button>
+      <button type="submit" class="btn-waitlist">Reserve My Spot</button>
       <p class="privacy-note">No spam. I'll only reach out about your project.</p>
-    </div>
+    </form>
     <div class="success-msg" id="successMsg">
       <p class="big">You're on the list ✦</p>
       <p id="successName">I'll be in touch soon to talk about your project.</p>
@@ -465,7 +1000,10 @@
 </footer>
 
 <script>
-  function submitForm() {
+  const form = document.getElementById('waitlistForm');
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
     const name = document.getElementById('name').value.trim();
     const business = document.getElementById('business').value.trim();
     const email = document.getElementById('email').value.trim();
@@ -479,18 +1017,26 @@
       return;
     }
 
-    // Store entries in memory for this session
-    const entry = { name, business, email, time: new Date().toISOString() };
-    const existing = JSON.parse(sessionStorage.getItem('waitlist') || '[]');
-    existing.push(entry);
-    sessionStorage.setItem('waitlist', JSON.stringify(existing));
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString()
+      });
 
-    document.getElementById('waitlistForm').style.display = 'none';
-    const msg = document.getElementById('successMsg');
-    msg.style.display = 'block';
-    document.getElementById('successName').textContent =
-      `Thanks${name ? ', ' + name : ''}! I'll be in touch soon about ${business || 'your project'}.`;
-  }
+      if (response.ok) {
+        form.style.display = 'none';
+        const msg = document.getElementById('successMsg');
+        msg.style.display = 'block';
+        document.getElementById('successName').textContent =
+          `Thanks${name ? ', ' + name : ''}! I'll be in touch soon about ${business || 'your project'}.`;
+      } else {
+        alert('Something went wrong. Please try again.');
+      }
+    } catch (err) {
+      alert('Something went wrong. Please try again.');
+    }
+  });
 </script>
 </body>
 </html>
